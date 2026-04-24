@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYTI</title>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:"Microsoft YaHei",Arial,sans-serif;
+  background:
+    radial-gradient(circle at 15% 0%,rgba(255,117,166,.35),transparent 34%),
+    radial-gradient(circle at 85% 5%,rgba(139,108,255,.32),transparent 36%),
+    linear-gradient(135deg,#fff1f5,#f3f0ff,#eef7ff);
+  padding:18px;
+  color:#2b2240;
+}
+
+.container{
+  max-width:760px;
+  margin:auto;
+  background:rgba(255,255,255,.76);
+  backdrop-filter:blur(18px);
+  padding:22px;
+  border-radius:32px;
+  box-shadow:0 26px 70px rgba(96,72,140,.2);
+  border:1px solid rgba(255,255,255,.7);
+}
+
+h1{
+  text-align:center;
+  font-size:44px;
+  margin:12px 0 8px;
+  color:#ff3f7f;
+  letter-spacing:6px;
+  text-shadow:0 8px 22px rgba(255,63,127,.28);
+}
+
+.intro{
+  text-align:center;
+  color:#7b6f92;
+  margin-bottom:28px;
+  font-size:15px;
+}
+
+.question{
+  position:relative;
+  margin-bottom:18px;
+  padding:22px 20px;
+  border-radius:24px;
+  background:linear-gradient(180deg,#ffffff,#fff8fb);
+  box-shadow:0 12px 30px rgba(120,88,160,.1);
+  border:1px solid rgba(255,117,166,.25);
+}
+
+.question::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:20px;
+  width:5px;
+  height:34px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#ff3f7f,#8b6cff);
+}
+
+.question h3{
+  margin:0 0 16px;
+  padding-left:8px;
+  font-size:18px;
+  line-height:1.55;
+  color:#35245f;
+}
+
+label{
+  display:block;
+  margin:10px 0;
+  padding:14px 15px;
+  border-radius:18px;
+  background:#f8f5ff;
+  border:1px solid rgba(139,108,255,.14);
+  cursor:pointer;
+  transition:.2s;
+  line-height:1.55;
+  color:#493d5a;
+}
+
+label:hover{
+  background:#fff0f6;
+  transform:translateY(-2px);
+  box-shadow:0 8px 18px rgba(255,63,127,.13);
+}
+
+input[type="radio"]{
+  margin-right:8px;
+  accent-color:#ff3f7f;
+}
+
+label:has(input[type="radio"]:checked){
+  background:linear-gradient(135deg,#ffeaf3,#f0ecff);
+  border-color:#ff73a6;
+  color:#ff2f78;
+  font-weight:bold;
+  box-shadow:0 10px 24px rgba(255,63,127,.18);
+}
+
+button{
+  position:sticky;
+  bottom:12px;
+  z-index:10;
+  width:100%;
+  padding:17px;
+  margin-top:12px;
+  background:linear-gradient(135deg,#ff3f7f,#8b6cff);
+  color:white;
+  border:none;
+  border-radius:999px;
+  font-size:18px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 16px 34px rgba(255,63,127,.35);
+}
+
+#result{
+  margin-top:28px;
+  padding:20px;
+  background:linear-gradient(135deg,#ffeaf3,#f0ecff);
+  border-radius:30px;
+  display:none;
+  box-shadow:0 20px 50px rgba(96,72,140,.16);
+}
+
+#shareCard{
+  width:100%;
+  padding:24px;
+  border-radius:34px;
+  background:
+    radial-gradient(circle at top,rgba(255,63,127,.16),transparent 42%),
+    linear-gradient(135deg,#fff8fb,#f3f0ff,#eef7ff);
+}
+
+.share-title{
+  text-align:center;
+  font-size:24px;
+  font-weight:900;
+  color:#ff3f7f;
+  letter-spacing:3px;
+  margin-bottom:6px;
+}
+
+.share-desc{
+  text-align:center;
+  font-size:14px;
+  color:#7b6f92;
+  margin-bottom:20px;
+}
+
+.result-card{
+  border:2px solid rgba(255,117,166,.4);
+  border-radius:34px;
+  background:#fff;
+  padding:36px 24px;
+  text-align:center;
+  box-shadow:0 16px 40px rgba(120,88,160,.16);
+}
+
+.result-logo{
+  font-size:38px;
+  font-weight:900;
+  color:#ff9abd;
+  letter-spacing:4px;
+}
+
+.result-subtitle{
+  margin-top:18px;
+  color:#7b6f92;
+  font-size:20px;
+}
+
+.result-name{
+  margin:28px 0;
+  font-size:54px;
+  font-weight:900;
+  color:#ff2f78;
+  letter-spacing:4px;
+  text-shadow:0 8px 22px rgba(255,63,127,.2);
+}
+
+.result-line{
+  border-top:3px dashed #c6b8ff;
+  margin:28px auto;
+  width:82%;
+}
+
+.result-quote{
+  color:#6b5be2;
+  font-style:italic;
+  font-size:18px;
+  line-height:1.8;
+  white-space:pre-line;
+}
+
+.result-text-card{
+  margin-top:22px;
+  border-radius:28px;
+  background:#fff;
+  padding:26px 24px;
+  font-size:20px;
+  line-height:2;
+  color:#463954;
+  white-space:pre-line;
+  box-shadow:0 12px 30px rgba(120,88,160,.12);
+}
+
+.watermark{
+  margin-top:22px;
+  text-align:center;
+  color:#9b8bb5;
+  font-size:13px;
+  letter-spacing:1px;
+}
+
+.share-btn{
+  position:relative;
+  bottom:auto;
+  margin-top:22px;
+}
+
+@media(max-width:600px){
+  body{padding:12px}
+  .container{padding:16px;border-radius:24px}
+  h1{font-size:36px}
+  .result-name{font-size:40px}
+  .result-text-card{font-size:17px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>DYTI</h1>
+  <p class="intro">仅供娱乐</p>
+
+  <form id="quizForm">
+
+    <div class="question">
+      <h3>1. 聚会结束时，你的状态更接近？</h3>
+      <label><input type="radio" name="q1" value="A"> 有点失落，热闹后的安静最难熬</label>
+      <label><input type="radio" name="q1" value="B"> 松了一口气，终于可以独处了</label>
+      <label><input type="radio" name="q1" value="C"> 在回想刚才谁说了哪句不太舒服的话</label>
+      <label><input type="radio" name="q1" value="D"> 无特别感觉，聚散正常</label>
+    </div>
+
+    <div class="question">
+      <h3>2. 你更认同哪种创作心态？</h3>
+      <label><input type="radio" name="q2" value="A"> 真正的心声只能写在日记或草稿纸上，给别人看的都是删改过的</label>
+      <label><input type="radio" name="q2" value="B"> 情绪越强烈时越能写出好东西</label>
+      <label><input type="radio" name="q2" value="C"> 不一定要写，但脑子里随时有句子在转</label>
+      <label><input type="radio" name="q2" value="D"> 写作需要逻辑和构思，不能只靠情绪</label>
+    </div>
+
+    <div class="question">
+      <h3>3. 如果朋友和你讨厌的人走得很近，你会？</h3>
+      <label><input type="radio" name="q3" value="A"> 表面上没事，但心里默默疏远这个朋友</label>
+      <label><input type="radio" name="q3" value="B"> 直接或带刺地表达不满</label>
+      <label><input type="radio" name="q3" value="C"> 忍一忍，但会反复想这件事</label>
+      <label><input type="radio" name="q3" value="D"> 朋友有自己的社交自由，不影响</label>
+    </div>
+
+    <div class="question">
+      <h3>4. 被人无意冒犯后，你通常会？</h3>
+      <label><input type="radio" name="q4" value="A"> 当场不说，之后找机会还一句不轻不重的</label>
+      <label><input type="radio" name="q4" value="B"> 心里记很久，反复琢磨TA到底什么意思</label>
+      <label><input type="radio" name="q4" value="C"> 忍到某个节点突然爆发</label>
+      <label><input type="radio" name="q4" value="D"> 一般很快就不想了</label>
+    </div>
+
+    <div class="question">
+      <h3>5. 你认为自己的才华或独特之处更像？</h3>
+      <label><input type="radio" name="q5" value="A"> 一种慰藉——至少我还有这个</label>
+      <label><input type="radio" name="q5" value="B"> 一种负担——因为敏感才能感受，也因为敏感才痛苦</label>
+      <label><input type="radio" name="q5" value="C"> 一种本能——不表达出来会难受</label>
+      <label><input type="radio" name="q5" value="D"> 一种工具——需要时能用上就行</label>
+    </div>
+
+    <div class="question">
+      <h3>6. 对于“合群”这件事，你的态度是？</h3>
+      <label><input type="radio" name="q6" value="A"> 不是我不合群，是群不合我</label>
+      <label><input type="radio" name="q6" value="B"> 我可以合群，但会很累</label>
+      <label><input type="radio" name="q6" value="C"> 偶尔合群可以，但不能牺牲自己的原则</label>
+      <label><input type="radio" name="q6" value="D"> 合群挺重要的，会适当调整自己</label>
+    </div>
+
+    <div class="question">
+      <h3>7. 你更害怕的是？</h3>
+      <label><input type="radio" name="q7" value="A"> 付出真心后被辜负</label>
+      <label><input type="radio" name="q7" value="B"> 在人群中却还是觉得孤独</label>
+      <label><input type="radio" name="q7" value="C"> 自己变得俗气、麻木</label>
+      <label><input type="radio" name="q7" value="D"> 身体不好，力不从心</label>
+    </div>
+
+    <div class="question">
+      <h3>8. 当你一个人走在路上时，更常在想？</h3>
+      <label><input type="radio" name="q8" value="A"> 一些带情绪的往事，越想越有画面</label>
+      <label><input type="radio" name="q8" value="B"> 想象一些理想中的生活或远方</label>
+      <label><input type="radio" name="q8" value="C"> 回放刚刚发生的细节，反复分析</label>
+      <label><input type="radio" name="q8" value="D"> 基本不多想，看看周围就好</label>
+    </div>
+
+    <button type="button" onclick="calculateResult()">查看我的DYTI</button>
+  </form>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function getResult(scores){
+  const A=scores.A,B=scores.B,C=scores.C,D=scores.D;
+  const max=Math.max(A,B,C,D);
+  const min=Math.min(A,B,C,D);
+
+  function close(x,y){return Math.abs(x-y)<=1;}
+
+  if(A===B&&B===C&&C===D)return "质本洁来";
+  if(max-min<=1)return "质本洁来";
+
+  if(A>=2&&B>=2&&C>=2&&close(A,B)&&close(B,C))return "咏絮之才";
+  if(B>=2&&C>=2&&D>=2&&close(B,C)&&close(C,D))return "世外仙姝";
+
+  if(A>=3&&B>=3&&close(A,B))return "风露清愁";
+  if(B>=3&&C>=3&&close(B,C))return "草木之人";
+  if(C>=3&&D>=3&&close(C,D))return "岂得羁縻";
+  if(A>=3&&D>=3&&close(A,D))return "七窍玲珑";
+  if(B>=3&&D>=3&&close(B,D))return "木秀于林";
+
+  if(A===max&&close(A,B))return "风露清愁";
+  if(B===max&&close(B,C))return "草木之人";
+  if(C===max&&close(C,D))return "岂得羁縻";
+  if(D===max&&close(D,B))return "木秀于林";
+
+  if(A===max)return "枉自嗟呀";
+  if(B===max)return "孤标傲世";
+  if(C===max)return "莫怨东风";
+  if(D===max)return "舌灿莲花";
+
+  return "质本洁来";
+}
+
+function calculateResult(){
+  const form=document.getElementById("quizForm");
+  const scores={A:0,B:0,C:0,D:0};
+
+  for(let i=1;i<=8;i++){
+    const answer=form["q"+i].value;
+    if(!answer){
+      alert("请完成所有题目后再查看结果。");
+      return;
+    }
+    scores[answer]++;
+  }
+
+  const resultName=getResult(scores);
+
+  const resultDescriptions={
+    "枉自嗟呀":{
+      quote:"一个枉自嗟呀，一个空劳牵挂。一个是水中月，一个是镜中花。。——《枉凝眉》",
+      text:"人世过往，你总比别人多流三行泪。"
+    },
+    "风露清愁":{
+      quote:"寒塘渡鹤影，冷月葬花魂。——《湘黛联诗》",
+      text:"你既敏感，又清冷；既有情，也有距。许多情绪你不说，却一直在心中回响。"
+    },
+    "孤标傲世":{
+      quote:"孤标傲世偕谁隐，一样花开为底迟。——《问菊》",
+      text:"你不肯随流，也不愿低就。孤独于你，并非缺失，而是保留自我的方式。"
+    },
+    "草木之人":{
+      quote:"草木也知愁，韶华竟白头。——《唐多令》",
+      text:"却自有敏感与坚持。人来人往，你自随缘。"
+    },
+    "莫怨东风":{
+      quote:"莫怨东风当自嗟。——《红楼梦》",
+      text:"你明白许多事并非人为，却仍难以全然释怀。自嗟，当自嗟"
+    },
+    "岂得羁縻":{
+      quote:"长揖雄谈态自殊，美人巨眼识穷途。\n　　              尸居馀气杨公幕，岂得羁縻女丈夫！——《红拂》",
+      text:"你不愿被规训，也不愿被安排。温和只是表象，真正的你心中自有去处。"
+    },
+    "舌灿莲花":{
+      quote:"足见其以兰为心，以玉为骨，以莲为舌，以冰为神。真真绝倒天下之裙钗矣。",
+      text:"你善言辞，也懂人情。语言在你这里，是锋芒，也是保护自己的屏障。"
+    },
+    "七窍玲珑":{
+      quote:"心较比干多一窍",
+      text:"你心思细密，情感通透。很多别人尚未察觉的细节，你早已看在眼里。"
+    },
+    "木秀于林":{
+      quote:"木秀于林，风必摧之。",
+      text:"你无法不被看见。你不张扬，也自成锋芒。被注视，是你的光，也是你的代价。"
+    },
+    "咏絮之才":{
+      quote:"堪怜咏絮才。——《红楼梦》判词",
+      text:"你才思灵动，情感细腻。许多未曾说出口的话，早已在心中成章。"
+    },
+    "世外仙姝":{
+      quote:"闲静时如姣花照水，行动处似弱柳扶风。——《红楼梦》",
+      text:"你不属喧哗之中，也不在俗世评判里。你自有一方清气，旁人难以靠近。"
+    },
+    "质本洁来":{
+      quote:"质本洁来还洁去，强于污淖陷渠沟。——《葬花词》",
+      text:"你不愿染尘，也不肯随波。这个世界或许复杂，但你始终选择清明。"
+    }
+  };
+
+  const result=resultDescriptions[resultName];
+  const resultBox=document.getElementById("result");
+
+  resultBox.style.display="block";
+
+  resultBox.innerHTML=`
+    <div id="shareCard">
+
+
+      <div class="result-card">
+        <div class="result-logo">DYTI</div>
+        <div class="result-subtitle">你的DYTI是：</div>
+        <div class="result-name">${resultName}</div>
+        <div class="result-line"></div>
+        <div class="result-quote">${result.quote}</div>
+      </div>
+
+      <div class="result-text-card">${result.text}</div>
+
+      <div class="watermark">DYTI · 仅供娱乐 · 长按保存分享</div>
+    </div>
+
+    <button type="button" class="share-btn" onclick="downloadShareImage()">生成我的结果分享图</button>
+  `;
+
+  resultBox.scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+function downloadShareImage(){
+  const card=document.getElementById("shareCard");
+
+  html2canvas(card,{
+    backgroundColor:null,
+    scale:2,
+    useCORS:true
+  }).then(canvas=>{
+    const link=document.createElement("a");
+    link.download="DYTI-测试结果.png";
+    link.href=canvas.toDataURL("image/png");
+    link.click();
+  });
+}
+</script>
+
+</body>
+</html>
